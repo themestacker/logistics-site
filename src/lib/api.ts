@@ -1,4 +1,4 @@
-import { APP_CONFIG, DEFAULT_CMS, FALLBACK_ERP } from "./defaults";
+import { APP_CONFIG, BRAND_LOGO_TEXT, DEFAULT_CMS, FALLBACK_ERP } from "./defaults";
 import type { CmsContent, HomepagePayload } from "./types";
 
 export function getApiBaseUrl(): string {
@@ -7,6 +7,33 @@ export function getApiBaseUrl(): string {
     process.env.NEXT_PUBLIC_API_URL ||
     APP_CONFIG.defaultApiUrl
   ).replace(/\/+$/, "");
+}
+
+
+function replaceBrandText(value: unknown): unknown {
+  if (typeof value === "string") {
+    return value.replace(/thrumble\.logistics/gi, BRAND_LOGO_TEXT);
+  }
+  if (Array.isArray(value)) {
+    return value.map(replaceBrandText);
+  }
+  if (value && typeof value === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value)) {
+      out[k] = replaceBrandText(v);
+    }
+    return out;
+  }
+  return value;
+}
+
+function applyBrandOverrides(cms: CmsContent): CmsContent {
+  const cleaned = replaceBrandText(cms) as CmsContent;
+  return {
+    ...cleaned,
+    site_name: BRAND_LOGO_TEXT,
+    logo_text: BRAND_LOGO_TEXT,
+  };
 }
 
 function mergeErpData(liveErp: Record<string, any> | undefined): Record<string, any> {
@@ -42,7 +69,7 @@ export async function fetchHomepageData(): Promise<HomepagePayload> {
     }
 
     const json = await res.json();
-    const cms: CmsContent = { ...DEFAULT_CMS, ...(json.cms || {}) };
+    const cms: CmsContent = applyBrandOverrides({ ...DEFAULT_CMS, ...(json.cms || {}) });
     return {
       connected: true,
       apiBaseUrl,
@@ -78,7 +105,7 @@ export async function fetchPageData(
     }
 
     const json = await res.json();
-    const cms: CmsContent = { ...DEFAULT_CMS, ...(json.cms || {}) };
+    const cms: CmsContent = applyBrandOverrides({ ...DEFAULT_CMS, ...(json.cms || {}) });
     return {
       connected: true,
       apiBaseUrl,

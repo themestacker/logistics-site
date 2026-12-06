@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Mail, Phone, MapPin, Clock, ArrowUpRight } from "lucide-react";
-import { APP_CONFIG } from "@/lib/defaults";
+import { APP_CONFIG, FOOTER_CREDITS } from "@/lib/defaults";
 import type { CmsContent } from "@/lib/types";
 
 export function Footer({ cms, apiBaseUrl }: { cms: CmsContent; apiBaseUrl: string }) {
@@ -139,7 +139,7 @@ export function Footer({ cms, apiBaseUrl }: { cms: CmsContent; apiBaseUrl: strin
           <div className="flex items-center gap-2.5">
             <span className="w-2 h-2 bg-[#FF4F00] inline-block" />
             <span>
-              &copy; {new Date().getFullYear()} {cms.site_name} // LARAVEL ERP TELEMETRY BACKEND
+              {FOOTER_CREDITS}
             </span>
           </div>
           <div className="flex items-center gap-6">

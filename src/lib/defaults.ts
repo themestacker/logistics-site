@@ -1,8 +1,15 @@
 import type { CmsContent } from "./types";
 
+export const BRAND_LOGO_TEXT =
+  process.env.NEXT_PUBLIC_LOGO_TEXT?.trim() || "ThemeStacker Logistics";
+
+export const FOOTER_CREDITS =
+  process.env.NEXT_PUBLIC_FOOTER_CREDITS?.trim() || "Copyright ThemeStacker";
+
 export const APP_CONFIG = {
   slug: "logistics",
-  brand: "thrumble.logistics",
+  brand: BRAND_LOGO_TEXT,
+  footerCredits: FOOTER_CREDITS,
   defaultApiUrl: "http://127.0.0.1:8008",
   frontendPort: 3008,
   navShowcaseLabel: "Track & Rate Calc",
@@ -75,14 +82,14 @@ export const APP_CONFIG = {
 } as const;
 
 export const DEFAULT_CMS: CmsContent = {
-  "site_name": "thrumble.logistics",
+  "site_name": BRAND_LOGO_TEXT,
   "tagline": "US Nationwide Express Courier, Freight & Supply Chain ERP",
-  "logo_text": "thrumble.logistics",
+  "logo_text": BRAND_LOGO_TEXT,
   "announcement_bar": "Live AWB Tracking & Instant USD Freight Rate Calculator Active \u2022 99.2% On-Time Express SLA Across US Hubs",
   "announcement_active": true,
   "hero_badge": "Real-Time AWB & Hub Network \u2022 Live US Logistics ERP",
   "hero_title": "Precision Freight, Express Parcels & Real-Time Supply Chain Visibility",
-  "hero_subtitle": "Track any Air Waybill (AWB) or BOL live, calculate instant USD multi-zone shipping rates across 41,000+ US ZIP codes, and explore our nationwide hubs and warehouses \u2014 directly connected to our thrumble.logistics ERP API.",
+  "hero_subtitle": `Track any Air Waybill (AWB) or BOL live, calculate instant USD multi-zone shipping rates across 41,000+ US ZIP codes, and explore our nationwide hubs and warehouses \u2014 directly connected to our ${BRAND_LOGO_TEXT} ERP API.`,
   "hero_cta_text": "Open Merchant Account / Contact",
   "hero_cta_link": "/contact",
   "hero_secondary_cta_text": "Track AWB & Calculate Rates",
@@ -151,7 +158,7 @@ export const DEFAULT_CMS: CmsContent = {
     }
   ],
   "showcase_title": "Live AWB Shipment Tracker, Rate Calculator & Hub Network",
-  "showcase_subtitle": "Connected straight to our thrumble.logistics Laravel API (`/api/v1/shipments/track/{awb}` & `/api/v1/rates/calculate`) plus live US hubs, warehouses, and service zones.",
+  "showcase_subtitle": `Connected straight to our ${BRAND_LOGO_TEXT} Laravel API (\`/api/v1/shipments/track/{awb}\` & \`/api/v1/rates/calculate\`) plus live US hubs, warehouses, and service zones.`,
   "testimonials_json": [
     {
       "name": "Derek Dawson",
@@ -171,14 +178,14 @@ export const DEFAULT_CMS: CmsContent = {
       "name": "Travis Jenkins",
       "role": "Founder",
       "organization": "PacificCraft Wholesale (Los Angeles, CA)",
-      "quote": "Integrating our storefront with the thrumble.logistics USD rate calculator and booking API took less than an afternoon.",
+      "quote": `Integrating our storefront with the ${BRAND_LOGO_TEXT} USD rate calculator and booking API took less than an afternoon.`,
       "rating": 5
     }
   ],
   "faq_json": [
     {
       "question": "Does the AWB tracker on this page connect to live shipment scans?",
-      "answer": "Yes! Entering any AWB number queries our live thrumble.logistics ERP endpoint (`/api/v1/shipments/track/{awb}`) and displays real hub scans and delivery status."
+      "answer": `Yes! Entering any AWB number queries our live ${BRAND_LOGO_TEXT} ERP endpoint (\`/api/v1/shipments/track/{awb}\`) and displays real hub scans and delivery status.`
     },
     {
       "question": "How does the shipping rate calculator work?",
@@ -194,12 +201,12 @@ export const DEFAULT_CMS: CmsContent = {
     }
   ],
   "cta_banner_title": "Ship Faster Across Every US Corridor",
-  "cta_banner_subtitle": "Partner with thrumble.logistics for contracted B2B freight rates, D2C e-commerce shipping, and API integration.",
+  "cta_banner_subtitle": `Partner with ${BRAND_LOGO_TEXT} for contracted B2B freight rates, D2C e-commerce shipping, and API integration.`,
   "cta_banner_button_text": "Request Enterprise Rates",
   "cta_banner_button_link": "/contact",
-  "about_title": "About thrumble.logistics",
+  "about_title": `About ${BRAND_LOGO_TEXT}`,
   "about_subtitle": "Technology-first US express courier, warehousing, and B2B freight network.",
-  "about_story": "thrumble.logistics powers high-velocity US commerce by combining automated sortation hubs, dedicated interstate line-haul fleets, and a real-time Logistics ERP platform. Every parcel, digital Bill of Lading (BOL), hub scan, driver delivery run, and commercial invoice is tracked with millisecond precision so merchants and consignees always know exactly where their cargo stands.",
+  "about_story": `${BRAND_LOGO_TEXT} powers high-velocity US commerce by combining automated sortation hubs, dedicated interstate line-haul fleets, and a real-time Logistics ERP platform. Every parcel, digital Bill of Lading (BOL), hub scan, driver delivery run, and commercial invoice is tracked with millisecond precision so merchants and consignees always know exactly where their cargo stands.`,
   "mission": "To move parcels and commercial freight across the United States with unmatched predictability, speed, and end-to-end telemetry.",
   "vision": "To build the most reliable, API-native logistics backbone empowering businesses of every size across the United States.",
   "values_json": [
@@ -238,9 +245,9 @@ export const DEFAULT_CMS: CmsContent = {
   "contact_address": "Midwest Logistics Campus, 1450 W Fulton Market, Suite 600, Chicago, IL 60607",
   "business_hours": "Hub Operations: 24\u00d77 | Merchant Support: Mon \u2013 Sat, 7:00 AM \u2013 8:00 PM CST",
   "map_embed_url": "",
-  "privacy_policy_content": "## 1. Shipment & Contact Data Collected\nWhen you track a parcel, calculate USD freight rates, or submit a business inquiry on thrumble.logistics, we collect sender/consignee contact information, US delivery addresses and ZIP codes, shipment metadata, and inquiry details.\n\n## 2. Operational Purpose\nInformation is used strictly to execute pickups, route shipments through hubs, provide real-time AWB tracking, generate Bills of Lading (BOL), and respond to merchant support inquiries.\n\n## 3. Data Security & Access Controls\nAWB records, customer manifests, POD signatures, and contact inquiries are protected inside our role-based Logistics ERP in accordance with applicable US data privacy laws, including the CCPA.\n\n## 4. Disclosure to Delivery Partners\nConsignee name, address, and phone number are shared only with authorized delivery personnel, line-haul carriers, or US Customs and DOT regulatory authorities as required to complete delivery.\n\n## 5. Privacy Contact\nFor data inquiries, email dispatch@thrumble-logistics.com.",
+  "privacy_policy_content": `## 1. Shipment & Contact Data Collected\nWhen you track a parcel, calculate USD freight rates, or submit a business inquiry on ${BRAND_LOGO_TEXT}, we collect sender/consignee contact information, US delivery addresses and ZIP codes, shipment metadata, and inquiry details.\n\n## 2. Operational Purpose\nInformation is used strictly to execute pickups, route shipments through hubs, provide real-time AWB tracking, generate Bills of Lading (BOL), and respond to merchant support inquiries.\n\n## 3. Data Security & Access Controls\nAWB records, customer manifests, POD signatures, and contact inquiries are protected inside our role-based Logistics ERP in accordance with applicable US data privacy laws, including the CCPA.\n\n## 4. Disclosure to Delivery Partners\nConsignee name, address, and phone number are shared only with authorized delivery personnel, line-haul carriers, or US Customs and DOT regulatory authorities as required to complete delivery.\n\n## 5. Privacy Contact\nFor data inquiries, email dispatch@thrumble-logistics.com.`,
   "terms_of_service_content": "## 1. Freight Rates & Dimensional Weight\nUSD rates returned by our online rate calculator are estimates based on declared weight and service tier. Final charges are computed on the higher of actual scale weight or dimensional (DIM) weight upon hub weighing.\n\n## 2. Prohibited & Restricted Goods\nShippers must not tender undeclared hazardous materials (DOT HazMat), illegal items, currency, or high-value bullion without prior written authorization and transit coverage.\n\n## 3. Liability & Claims\nStandard interstate carrier liability applies under applicable US federal transportation regulations unless optional declared-value protection is booked. Damage or shortage claims must be filed within 48 hours of delivery with packaging photos.\n\n## 4. Bills of Lading & Return Freight\nDigital Bills of Lading (BOL), accessorial fees, and return-to-sender charges follow contracted merchant USD rate cards.\n\n## 5. Governing Law\nThese terms are governed by the laws of the State of Illinois, USA, and applicable US federal law, under the jurisdiction of courts in Cook County, Chicago, IL.",
-  "footer_description": "US nationwide express courier, warehousing & B2B freight network powered by thrumble.logistics ERP.",
+  "footer_description": `US nationwide express courier, warehousing & B2B freight network powered by ${BRAND_LOGO_TEXT} ERP.`,
   "social_links_json": {
     "linkedin": "https://linkedin.com/company/logistics-erp",
     "twitter": "https://x.com/logistics_erp",
