@@ -31,7 +31,7 @@ export const APP_CONFIG = {
   },
   {
     "value": "shipment_support",
-    "label": "AWB Shipment Support / Claim"
+    "label": "AWB / BOL Shipment Support & Claim"
   },
   {
     "value": "general",
@@ -46,43 +46,43 @@ export const APP_CONFIG = {
   },
   {
     "key": "origin_city",
-    "label": "Primary Pickup City / Pincode",
-    "placeholder": "e.g., Gurugram 122015 / Bhiwandi"
+    "label": "Primary Pickup City / ZIP Code",
+    "placeholder": "e.g., Chicago, IL 60601 / Newark, NJ 07102"
   }
 ],
   workflowSteps: [
   {
     "step": "01",
-    "title": "API Booking & AWB Generation",
-    "desc": "Book shipments via Merchant Portal or REST API with instant thermal barcode labels."
+    "title": "API Booking & BOL / AWB Generation",
+    "desc": "Book shipments via Merchant Portal or REST API with instant thermal barcode labels and digital Bill of Lading (BOL)."
   },
   {
     "step": "02",
     "title": "First-Mile Pickup & Hub Scan",
-    "desc": "Scheduled pickups bag and scan cargo directly into our automated regional sort hubs."
+    "desc": "Scheduled pickups bag and scan cargo directly into our automated US regional sort hubs."
   },
   {
     "step": "03",
     "title": "Line-Haul Transit Telemetry",
-    "desc": "Real-time manifest tracking across air and surface corridors with live customer alerts."
+    "desc": "Real-time manifest tracking across air and interstate DOT-compliant surface corridors with live customer alerts."
   },
   {
     "step": "04",
-    "title": "Last-Mile POD & COD Settlement",
-    "desc": "OTP/signature proof-of-delivery and rapid COD payouts reconciled in your ledger."
+    "title": "Last-Mile POD & Settlement",
+    "desc": "Photo/signature proof-of-delivery and rapid USD merchant billing reconciled in your ledger."
   }
 ],
 } as const;
 
 export const DEFAULT_CMS: CmsContent = {
   "site_name": "thrumble.logistics",
-  "tagline": "Pan-India Express Courier, Freight & Supply Chain ERP",
+  "tagline": "US Nationwide Express Courier, Freight & Supply Chain ERP",
   "logo_text": "thrumble.logistics",
-  "announcement_bar": "Live AWB Tracking & Instant Freight Rate Calculator Active \u2022 99.2% On-Time Express SLA Across Hubs",
+  "announcement_bar": "Live AWB Tracking & Instant USD Freight Rate Calculator Active \u2022 99.2% On-Time Express SLA Across US Hubs",
   "announcement_active": true,
-  "hero_badge": "Real-Time AWB & Hub Network \u2022 Live Logistics ERP",
+  "hero_badge": "Real-Time AWB & Hub Network \u2022 Live US Logistics ERP",
   "hero_title": "Precision Freight, Express Parcels & Real-Time Supply Chain Visibility",
-  "hero_subtitle": "Track any Air Waybill (AWB) live, calculate instant multi-zone shipping rates, and explore our nationwide hubs and warehouses \u2014 directly connected to our thrumble.logistics ERP API.",
+  "hero_subtitle": "Track any Air Waybill (AWB) or BOL live, calculate instant USD multi-zone shipping rates across 41,000+ US ZIP codes, and explore our nationwide hubs and warehouses \u2014 directly connected to our thrumble.logistics ERP API.",
   "hero_cta_text": "Open Merchant Account / Contact",
   "hero_cta_link": "/contact",
   "hero_secondary_cta_text": "Track AWB & Calculate Rates",
@@ -90,8 +90,8 @@ export const DEFAULT_CMS: CmsContent = {
   "hero_image_url": "",
   "stats_json": [
     {
-      "label": "Pincodes Serviceable",
-      "value": "19,500",
+      "label": "US ZIP Codes Covered",
+      "value": "41,000",
       "suffix": "+"
     },
     {
@@ -111,7 +111,7 @@ export const DEFAULT_CMS: CmsContent = {
     }
   ],
   "features_section_title": "End-to-End Logistics Infrastructure Built for Scale",
-  "features_section_subtitle": "From first-mile doorstep pickups and line-haul manifests to COD settlements and proof-of-delivery.",
+  "features_section_subtitle": "From first-mile dock pickups and interstate line-haul manifests to DOT compliance and digital proof-of-delivery.",
   "features_json": [
     {
       "title": "Real-Time AWB Tracking",
@@ -120,58 +120,58 @@ export const DEFAULT_CMS: CmsContent = {
       "badge": "Live Telemetry"
     },
     {
-      "title": "Instant Rate Card Engine",
-      "description": "Transparent slab-based freight calculation across Express, Standard, and Heavy Cargo zones.",
+      "title": "Instant USD Rate Card Engine",
+      "description": "Transparent slab-based USD freight calculation across Express Air, Ground, and Heavy LTL Cargo zones.",
       "icon": "calculator",
       "badge": "Smart Pricing"
     },
     {
-      "title": "COD Collection & Fast Remittance",
-      "description": "Automated Cash-on-Delivery reconciliation with predictable merchant payout settlements.",
+      "title": "Bill of Lading & US Customs / DOT",
+      "description": "Automated digital Bill of Lading (BOL), DOT safety compliance, and US Customs brokerage clearance.",
       "icon": "banknote",
-      "badge": "E-Commerce"
+      "badge": "Compliance"
     },
     {
       "title": "Hub & Line-Haul Manifests",
-      "description": "Barcode-scanned bags, fleet manifests, and route optimization across regional sort centers.",
+      "description": "Barcode-scanned containers, fleet manifests, and route optimization across US regional sort centers.",
       "icon": "truck",
       "badge": "Network"
     },
     {
       "title": "Fulfillment Warehousing",
-      "description": "Strategically located multi-sqft fulfillment warehouses for rapid regional dispatch.",
+      "description": "Strategically located multi-sqft US fulfillment warehouses for rapid regional 1-2 day dispatch.",
       "icon": "warehouse",
       "badge": "Storage"
     },
     {
-      "title": "Smart RTO & Reverse Pickups",
-      "description": "Automated delivery re-attempts, NDR verification, and streamlined reverse logistics.",
+      "title": "Smart Returns & Reverse Pickups",
+      "description": "Automated delivery re-attempts, exception resolution, and streamlined nationwide reverse logistics.",
       "icon": "rotate-ccw",
       "badge": "Reverse"
     }
   ],
   "showcase_title": "Live AWB Shipment Tracker, Rate Calculator & Hub Network",
-  "showcase_subtitle": "Connected straight to our thrumble.logistics Laravel API (`/api/v1/shipments/track/{awb}` & `/api/v1/rates/calculate`) plus live hubs, warehouses, and service zones.",
+  "showcase_subtitle": "Connected straight to our thrumble.logistics Laravel API (`/api/v1/shipments/track/{awb}` & `/api/v1/rates/calculate`) plus live US hubs, warehouses, and service zones.",
   "testimonials_json": [
     {
-      "name": "Karanjit Singh",
-      "role": "Head of Supply Chain",
-      "organization": "UrbanCart D2C Brands",
-      "quote": "Real-time AWB webhooks and dependable 48-hour COD remittances transformed our working capital cycle.",
+      "name": "Derek Dawson",
+      "role": "VP of Supply Chain",
+      "organization": "NorthStar D2C Commerce (Chicago, IL)",
+      "quote": "Real-time AWB webhooks and predictable coast-to-coast 2-day transit SLAs transformed our fulfillment reliability.",
       "rating": 5
     },
     {
-      "name": "Deepika Rao",
-      "role": "Operations Manager",
-      "organization": "MedLine Pharma Distributors",
-      "quote": "Every line-haul hub scan and delivery proof is crystal clear. Our express SLA hit 99.4% last quarter.",
+      "name": "Rachel Sandoval",
+      "role": "Operations Director",
+      "organization": "Apex BioMed Distributors (Memphis, TN)",
+      "quote": "Every line-haul hub scan, digital BOL, and delivery proof is crystal clear. Our express SLA hit 99.4% last quarter.",
       "rating": 5
     },
     {
-      "name": "Tushar Agarwal",
+      "name": "Travis Jenkins",
       "role": "Founder",
-      "organization": "CraftBazaar Exports",
-      "quote": "Integrating our storefront with the thrumble.logistics rate calculator and booking API took less than an afternoon.",
+      "organization": "PacificCraft Wholesale (Los Angeles, CA)",
+      "quote": "Integrating our storefront with the thrumble.logistics USD rate calculator and booking API took less than an afternoon.",
       "rating": 5
     }
   ],
@@ -182,65 +182,65 @@ export const DEFAULT_CMS: CmsContent = {
     },
     {
       "question": "How does the shipping rate calculator work?",
-      "answer": "It calls our live Laravel ERP rate engine (`/api/v1/rates/calculate`) using actual weight, service type, and active rate slabs."
+      "answer": "It calls our live Laravel ERP rate engine (`/api/v1/rates/calculate`) using actual weight, service tier, and active USD rate slabs."
     },
     {
       "question": "How can businesses onboard for bulk e-commerce or B2B freight?",
-      "answer": "Submit your monthly shipment volume and origin city on our Contact page; our Enterprise Logistics Desk receives it directly in the Admin Panel."
+      "answer": "Submit your monthly shipment volume and origin ZIP code on our Contact page; our Enterprise Logistics Desk receives it directly in the Admin Panel."
     },
     {
-      "question": "Do you support Cash-on-Delivery (COD) and reverse pickups?",
-      "answer": "Yes, we support pan-India COD collection, automated settlement cycles, and seamless reverse logistics."
+      "question": "Do you support digital Bill of Lading (BOL), DOT compliance, and reverse pickups?",
+      "answer": "Yes, we support nationwide US parcel and LTL freight with automated digital BOLs, US Customs & DOT compliance, and seamless reverse logistics."
     }
   ],
-  "cta_banner_title": "Ship Faster Across Every Corridor",
+  "cta_banner_title": "Ship Faster Across Every US Corridor",
   "cta_banner_subtitle": "Partner with thrumble.logistics for contracted B2B freight rates, D2C e-commerce shipping, and API integration.",
   "cta_banner_button_text": "Request Enterprise Rates",
   "cta_banner_button_link": "/contact",
   "about_title": "About thrumble.logistics",
-  "about_subtitle": "Technology-first express courier, warehousing, and B2B freight network.",
-  "about_story": "thrumble.logistics powers high-velocity commerce by combining physical sortation hubs, dedicated line-haul fleets, and a real-time Logistics ERP platform. Every parcel, manifest, hub scan, rider delivery run, COD collection, and commercial invoice is tracked with millisecond precision so merchants and consignees always know exactly where their cargo stands.",
-  "mission": "To move parcels and commercial freight with unmatched predictability, speed, and end-to-end telemetry.",
-  "vision": "To build the most reliable, API-native logistics backbone empowering businesses of every size across India.",
+  "about_subtitle": "Technology-first US express courier, warehousing, and B2B freight network.",
+  "about_story": "thrumble.logistics powers high-velocity US commerce by combining automated sortation hubs, dedicated interstate line-haul fleets, and a real-time Logistics ERP platform. Every parcel, digital Bill of Lading (BOL), hub scan, driver delivery run, and commercial invoice is tracked with millisecond precision so merchants and consignees always know exactly where their cargo stands.",
+  "mission": "To move parcels and commercial freight across the United States with unmatched predictability, speed, and end-to-end telemetry.",
+  "vision": "To build the most reliable, API-native logistics backbone empowering businesses of every size across the United States.",
   "values_json": [
     {
       "title": "On-Time Obsession",
-      "description": "Every hub cutoff, manifest dispatch, and last-mile attempt is engineered around strict SLAs."
+      "description": "Every hub cutoff, manifest dispatch, and last-mile attempt is engineered around strict US transit SLAs."
     },
     {
       "title": "Total Visibility",
-      "description": "Open tracking APIs, barcode-verified scans, and digital proof of delivery."
+      "description": "Open tracking APIs, barcode-verified scans, digital BOLs, and photo proof of delivery."
     },
     {
       "title": "Merchant Success",
-      "description": "Fast COD settlements, low RTO rates, and transparent freight billing."
+      "description": "Transparent USD freight billing, low exception rates, and seamless API integrations."
     }
   ],
   "team_json": [
     {
-      "name": "Col. Rajeev Nair (Retd.)",
+      "name": "Col. Gregory Walsh (Ret.)",
       "role": "Chief Operating Officer",
-      "bio": "Architects pan-India hub operations, line-haul routing, and fleet safety."
+      "bio": "Architects nationwide US hub operations, interstate line-haul routing, and DOT fleet safety."
     },
     {
-      "name": "Shruti Bansal",
+      "name": "Hannah Albright",
       "role": "VP \u2014 Enterprise & E-Commerce",
-      "bio": "Leads D2C shipping partnerships, SLA governance, and key merchant onboarding."
+      "bio": "Leads US D2C shipping partnerships, SLA governance, and key merchant onboarding."
     },
     {
-      "name": "Pranav Kulkarni",
+      "name": "Kevin O'Brien",
       "role": "Head of Logistics Engineering",
-      "bio": "Directs real-time tracking APIs, barcode automation, and ERP telemetry."
+      "bio": "Directs real-time tracking APIs, automated sortation scanners, and ERP telemetry."
     }
   ],
   "contact_email": "dispatch@thrumble-logistics.com",
-  "contact_phone": "+91 124 456 7800",
-  "contact_address": "Plot 42, Sector 18 Logistics Park, NH-48, Gurugram, Haryana 122015",
-  "business_hours": "Hub Operations: 24\u00d77 | Merchant Support: Mon \u2013 Sat, 8:00 AM \u2013 9:00 PM IST",
+  "contact_phone": "+1 (312) 555-0182",
+  "contact_address": "Midwest Logistics Campus, 1450 W Fulton Market, Suite 600, Chicago, IL 60607",
+  "business_hours": "Hub Operations: 24\u00d77 | Merchant Support: Mon \u2013 Sat, 7:00 AM \u2013 8:00 PM CST",
   "map_embed_url": "",
-  "privacy_policy_content": "## 1. Shipment & Contact Data Collected\nWhen you track a parcel, calculate freight rates, or submit a business inquiry on thrumble.logistics, we collect sender/consignee contact information, delivery addresses, shipment metadata, and inquiry details.\n\n## 2. Operational Purpose\nInformation is used strictly to execute pickups, route shipments through hubs, provide real-time AWB tracking, process COD settlements, and respond to merchant support inquiries.\n\n## 3. Data Security & Access Controls\nAWB records, customer manifests, POD signatures, and contact inquiries are protected inside our role-based Logistics ERP.\n\n## 4. Disclosure to Delivery Partners\nConsignee name, address, and phone number are shared only with authorized delivery personnel, line-haul carriers, or customs/regulatory authorities as required to complete delivery.\n\n## 5. Privacy Contact\nFor data inquiries, email dispatch@thrumble-logistics.com.",
-  "terms_of_service_content": "## 1. Freight Rates & Volumetric Weight\nRates returned by our online rate calculator are estimates based on declared weight and service type. Final charges are computed on the higher of actual dead weight or volumetric weight upon hub weighing.\n\n## 2. Prohibited & Restricted Goods\nShippers must not tender hazardous materials, illegal items, cash, or undeclared high-value bullion without prior written authorization and transit insurance.\n\n## 3. Liability & Claims\nStandard carrier liability applies unless optional transit protection is booked. Damage or shortage claims must be raised within 48 hours of delivery with unboxing proof.\n\n## 4. COD Settlements & RTO\nCash-on-Delivery remittances and Return-to-Origin charges follow contracted merchant rate cards and settlement schedules.\n\n## 5. Governing Law\nThese terms are governed by the laws of India, under the jurisdiction of courts in Gurugram, Haryana.",
-  "footer_description": "Express courier, warehousing & B2B freight network powered by thrumble.logistics ERP.",
+  "privacy_policy_content": "## 1. Shipment & Contact Data Collected\nWhen you track a parcel, calculate USD freight rates, or submit a business inquiry on thrumble.logistics, we collect sender/consignee contact information, US delivery addresses and ZIP codes, shipment metadata, and inquiry details.\n\n## 2. Operational Purpose\nInformation is used strictly to execute pickups, route shipments through hubs, provide real-time AWB tracking, generate Bills of Lading (BOL), and respond to merchant support inquiries.\n\n## 3. Data Security & Access Controls\nAWB records, customer manifests, POD signatures, and contact inquiries are protected inside our role-based Logistics ERP in accordance with applicable US data privacy laws, including the CCPA.\n\n## 4. Disclosure to Delivery Partners\nConsignee name, address, and phone number are shared only with authorized delivery personnel, line-haul carriers, or US Customs and DOT regulatory authorities as required to complete delivery.\n\n## 5. Privacy Contact\nFor data inquiries, email dispatch@thrumble-logistics.com.",
+  "terms_of_service_content": "## 1. Freight Rates & Dimensional Weight\nUSD rates returned by our online rate calculator are estimates based on declared weight and service tier. Final charges are computed on the higher of actual scale weight or dimensional (DIM) weight upon hub weighing.\n\n## 2. Prohibited & Restricted Goods\nShippers must not tender undeclared hazardous materials (DOT HazMat), illegal items, currency, or high-value bullion without prior written authorization and transit coverage.\n\n## 3. Liability & Claims\nStandard interstate carrier liability applies under applicable US federal transportation regulations unless optional declared-value protection is booked. Damage or shortage claims must be filed within 48 hours of delivery with packaging photos.\n\n## 4. Bills of Lading & Return Freight\nDigital Bills of Lading (BOL), accessorial fees, and return-to-sender charges follow contracted merchant USD rate cards.\n\n## 5. Governing Law\nThese terms are governed by the laws of the State of Illinois, USA, and applicable US federal law, under the jurisdiction of courts in Cook County, Chicago, IL.",
+  "footer_description": "US nationwide express courier, warehousing & B2B freight network powered by thrumble.logistics ERP.",
   "social_links_json": {
     "linkedin": "https://linkedin.com/company/logistics-erp",
     "twitter": "https://x.com/logistics_erp",
@@ -262,91 +262,102 @@ export const FALLBACK_ERP: Record<string, any> = {
   "hubs": [
     {
       "id": 1,
-      "name": "Delhi NCR Mother Sort Hub",
-      "code": "DEL-MH1",
+      "name": "Chicago Midwest Mother Sort Hub",
+      "code": "ORD-MH1",
       "hub_type": "Mother Hub",
-      "city": "Gurugram",
-      "state": "Haryana",
-      "postal_code": "122015",
-      "phone": "+91 124 456 7801",
+      "city": "Chicago",
+      "state": "IL",
+      "postal_code": "60601",
+      "phone": "+1 (312) 555-0181",
       "status": "active"
     },
     {
       "id": 2,
-      "name": "Mumbai Bhiwandi Gateway",
-      "code": "BOM-GW1",
+      "name": "Newark Northeast Gateway",
+      "code": "EWR-GW1",
       "hub_type": "Regional Hub",
-      "city": "Mumbai",
-      "state": "Maharashtra",
-      "postal_code": "421302",
-      "phone": "+91 22 4567 8901",
+      "city": "Newark",
+      "state": "NJ",
+      "postal_code": "07102",
+      "phone": "+1 (973) 555-0142",
       "status": "active"
     },
     {
       "id": 3,
-      "name": "Bengaluru Nelamangala Hub",
-      "code": "BLR-RH1",
-      "hub_type": "Regional Hub",
-      "city": "Bengaluru",
-      "state": "Karnataka",
-      "postal_code": "562123",
-      "phone": "+91 80 4567 8902",
+      "name": "Memphis Super Air Cargo Hub",
+      "code": "MEM-AH1",
+      "hub_type": "Air Cargo Hub",
+      "city": "Memphis",
+      "state": "TN",
+      "postal_code": "38118",
+      "phone": "+1 (901) 555-0163",
       "status": "active"
     },
     {
       "id": 4,
-      "name": "Hyderabad Shamshabad Air Hub",
-      "code": "HYD-AH1",
-      "hub_type": "Air Cargo Hub",
-      "city": "Hyderabad",
-      "state": "Telangana",
-      "postal_code": "501218",
-      "phone": "+91 40 4567 8903",
+      "name": "Dallas-Fort Worth Central Hub",
+      "code": "DFW-RH1",
+      "hub_type": "Regional Hub",
+      "city": "Dallas",
+      "state": "TX",
+      "postal_code": "75201",
+      "phone": "+1 (214) 555-0194",
+      "status": "active"
+    },
+    {
+      "id": 5,
+      "name": "Los Angeles Pacific Gateway",
+      "code": "LAX-GW1",
+      "hub_type": "Regional Hub",
+      "city": "Los Angeles",
+      "state": "CA",
+      "postal_code": "90001",
+      "phone": "+1 (310) 555-0175",
       "status": "active"
     }
   ],
   "warehouses": [
     {
       "id": 1,
-      "name": "NCR Fulfillment Center A",
-      "code": "WH-NCR-01",
+      "name": "Midwest Fulfillment Center A",
+      "code": "WH-ORD-01",
       "capacity_sqft": 120000,
-      "city": "Gurugram",
+      "city": "Chicago, IL",
       "status": "active"
     },
     {
       "id": 2,
-      "name": "West Coast E-Com Hub",
-      "code": "WH-BOM-01",
+      "name": "Pacific Coast E-Com Hub",
+      "code": "WH-LAX-01",
       "capacity_sqft": 95000,
-      "city": "Bhiwandi",
+      "city": "Los Angeles, CA",
       "status": "active"
     }
   ],
   "service_zones": [
     {
       "id": 1,
-      "name": "Zone A \u2014 Intra-City Same Day",
+      "name": "Zone 1 \u2014 Metro Same Day",
       "code": "Z-LOCAL",
-      "description": "Within metropolitan municipal limits"
+      "description": "Within metropolitan US ZIP code limits"
     },
     {
       "id": 2,
-      "name": "Zone B \u2014 Regional Corridor (24-48h)",
+      "name": "Zone 2 \u2014 Regional Interstate (1-2 Days)",
       "code": "Z-REG",
-      "description": "Adjacent state express surface & air"
+      "description": "Adjacent state DOT-compliant ground & air"
     },
     {
       "id": 3,
-      "name": "Zone C \u2014 Metro-to-Metro Air (24-36h)",
-      "code": "Z-METRO",
-      "description": "Priority air freight between Tier-1 hubs"
+      "name": "Zone 3 \u2014 Coast-to-Coast Air (24-36h)",
+      "code": "Z-AIR",
+      "description": "Priority overnight air between Tier-1 US hubs"
     },
     {
       "id": 4,
-      "name": "Zone D \u2014 Rest of India (3-5 Days)",
-      "code": "Z-ROI",
-      "description": "Pan-India 19,500+ pincode coverage"
+      "name": "Zone 4 \u2014 Nationwide Ground (3-5 Days)",
+      "code": "Z-US48",
+      "description": "Contiguous US 41,000+ ZIP code coverage"
     }
   ],
   "rate_cards": [
@@ -360,7 +371,7 @@ export const FALLBACK_ERP: Record<string, any> = {
     },
     {
       "id": 2,
-      "name": "Standard Surface Economy",
+      "name": "Standard Ground Economy",
       "code": "RC-STD",
       "service_type": "standard",
       "is_default": false,

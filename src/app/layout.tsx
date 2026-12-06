@@ -21,9 +21,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "thrumble.logistics — Pan-India Express Courier, Freight & Supply Chain ERP",
+  title: "thrumble.logistics — US Nationwide Express Courier, Freight & Supply Chain ERP",
   description:
-    "Track any Air Waybill (AWB) live, calculate instant multi-zone shipping rates, and explore our nationwide hubs and warehouses — directly connected to our thrumble.logistics ERP API.",
+    "Track any Air Waybill (AWB) or Bill of Lading live, calculate instant USD multi-zone shipping rates across US ZIP codes, and explore our nationwide hubs and warehouses — directly connected to our thrumble.logistics ERP API.",
 };
 
 export default function RootLayout({

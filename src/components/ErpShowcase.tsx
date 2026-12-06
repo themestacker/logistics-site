@@ -53,17 +53,17 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
       if (res.ok && !json.error) {
         setRateResult({ live: true, ...json });
       } else {
-        // Transparent indicative fallback when backend isn't started yet
+        // Transparent indicative fallback when backend isn't started yet (USD)
         const w = Math.max(0.5, Number(weight) || 1);
-        const base = serviceType === "express" ? 95 : 55;
-        const perKg = serviceType === "express" ? 42 : 24;
-        const freight = Math.round(base + Math.max(0, w - 0.5) * perKg);
-        const gst = Math.round(freight * 0.18);
+        const base = serviceType === "express" ? 18.5 : 9.75;
+        const perUnit = serviceType === "express" ? 3.25 : 1.65;
+        const freight = Number((base + Math.max(0, w - 0.5) * perUnit).toFixed(2));
+        const surcharge = Number((freight * 0.085).toFixed(2));
         setRateResult({
           live: false,
           freight_charge: freight,
-          tax: gst,
-          total_amount: freight + gst,
+          tax: surcharge,
+          total_amount: Number((freight + surcharge).toFixed(2)),
           service_type: serviceType,
         });
       }
@@ -203,14 +203,14 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
                 Estimate Shipping Cost
               </h3>
               <p className="text-xs text-[#525866] font-mono mt-1">
-                INSTANT MULTI-ZONE FREIGHT SLABS + 18% GST COMPUTATION
+                INSTANT MULTI-ZONE USD FREIGHT SLABS + FUEL &amp; DOT SURCHARGE
               </p>
             </div>
 
             <form onSubmit={handleCalcRate} className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="block font-mono text-[11px] uppercase tracking-wider font-semibold text-[#525866] mb-1.5">
-                  Weight (KG)
+                  Weight (LBS)
                 </label>
                 <input
                   type="number"
@@ -255,12 +255,12 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
                       : "INDICATIVE ESTIMATE (START LARAVEL API FOR LIVE SLABS)"}
                   </div>
                   <div className="font-mono text-xs text-[#525866] mt-1 tabular-nums">
-                    FREIGHT: ₹{rateResult.freight_charge ?? rateResult.base_rate ?? "—"} &nbsp;|&nbsp; GST: ₹
-                    {rateResult.tax ?? rateResult.gst ?? "—"}
+                    FREIGHT: ${Number(rateResult.freight_charge ?? rateResult.base_rate ?? 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} &nbsp;|&nbsp; FUEL/TAX: $
+                    {Number(rateResult.tax ?? rateResult.gst ?? 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </div>
                 </div>
                 <div className="font-mono text-3xl font-bold text-[#0B0D11] tabular-nums">
-                  ₹{Number(rateResult.total_amount ?? rateResult.total ?? 0).toLocaleString("en-IN")}
+                  ${Number(rateResult.total_amount ?? rateResult.total ?? 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </div>
               </div>
             )}
