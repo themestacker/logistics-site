@@ -114,7 +114,7 @@ export function Navbar({
             </span>
 
             <a
-              href={apiBaseUrl}
+              href="https://logistics.themestacker.com"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider font-semibold text-[#0B0D11] hover:bg-[#0B0D11] hover:text-[#FFFFFF] px-3 py-2 border border-[#0B0D11] transition-colors"
@@ -183,7 +183,7 @@ export function Navbar({
               </span>
             </div>
             <a
-              href={apiBaseUrl}
+              href="https://logistics.themestacker.com"
               target="_blank"
               rel="noopener noreferrer"
               className="block w-full text-center px-4 py-2.5 border border-[#0B0D11] bg-[#FFFFFF] font-mono text-xs uppercase tracking-wider font-semibold text-[#0B0D11]"

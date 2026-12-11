@@ -3,7 +3,7 @@ import { Mail, Phone, MapPin, Clock, ArrowUpRight } from "lucide-react";
 import { APP_CONFIG, FOOTER_CREDITS } from "@/lib/defaults";
 import type { CmsContent } from "@/lib/types";
 
-export function Footer({ cms, apiBaseUrl }: { cms: CmsContent; apiBaseUrl: string }) {
+export function Footer({ cms }: { cms: CmsContent; apiBaseUrl?: string }) {
   return (
     <footer className="bg-[#0B0D11] text-[#D4D8E0] border-t-2 border-[#FF4F00]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -26,15 +26,6 @@ export function Footer({ cms, apiBaseUrl }: { cms: CmsContent; apiBaseUrl: strin
             <p className="text-sm text-[#9AA1B2] leading-relaxed">
               {cms.footer_description || cms.tagline}
             </p>
-            <a
-              href={`${apiBaseUrl}/website-cms`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider font-semibold text-[#FFFFFF] border border-[#262A34] hover:border-[#FF4F00] hover:text-[#FF4F00] px-3 py-2 transition-colors"
-            >
-              Manage Laravel CMS
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
           </div>
 
           {/* Col 02 — Navigation */}
@@ -65,7 +56,7 @@ export function Footer({ cms, apiBaseUrl }: { cms: CmsContent; apiBaseUrl: strin
               </li>
               <li>
                 <a
-                  href={apiBaseUrl}
+                  href="https://logistics.themestacker.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#FF4F00] transition-colors inline-flex items-center gap-1"

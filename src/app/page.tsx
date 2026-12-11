@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Star } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import { fetchHomepageData } from "@/lib/api";
 import { APP_CONFIG } from "@/lib/defaults";
 import { Navbar } from "@/components/Navbar";
@@ -136,15 +136,6 @@ export default async function HomePage() {
                   <div className="text-[#9AA1B2]">
                     EDIT COPY IN LARAVEL ADMIN &rarr; WEBSITE CMS
                   </div>
-                  <a
-                    href={`${apiBaseUrl}/website-cms`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center gap-1 font-bold uppercase tracking-wider text-[#FF4F00] hover:text-[#FFFFFF] transition-colors"
-                  >
-                    EDIT_CMS
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
                 </div>
               </div>
             </div>
