@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+:root {
+  --font-display: "Barlow Condensed";
+  --font-sans: "IBM Plex Sans";
+  --font-mono: "IBM Plex Mono";
+}
+
+
 @theme inline {
   --font-display: var(--font-display), "Barlow Condensed", sans-serif;
   --font-sans: var(--font-sans), "IBM Plex Sans", sans-serif;
